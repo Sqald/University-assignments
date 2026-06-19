@@ -1,0 +1,113 @@
+body {
+    margin: 0%;
+}
+.body{
+    margin: 0% 10%;
+    background-color: #F6FFFF;
+    border: 1px dashed black;
+}
+div.header {
+    text-align: center;
+    margin: 1%;
+    padding: 1% 0px;
+    border: dotted #336666;
+    border-width: 5px 0px 0px 0px;
+}
+
+
+
+nav.menu{
+    border: solid #336666;
+    border-width: 0px 0px 0px 50px;
+}
+ul.menu {
+    margin: 0px;
+    width: 100%;
+    display: flex;
+    padding: 0px;
+    list-style-type: none;
+    background-color: #FFFAFA;
+}
+ul.menu li {
+    width: 30%;
+    text-align: center;
+    border: 15px solid #FFE4E1;
+    margin: 0px;
+}
+div.menu_link {
+    padding: 10px 0px;
+}
+.menu a:link {
+    color:#00ff00;
+    text-decoration:none;  /* 文字の飾り（無し） */
+}
+
+.menu a:visited {
+    color:#6666ff;
+    text-decoration:none;
+}
+
+.menu a:hover {  
+    color:#ff66ff;
+    text-decoration:underline; 
+}
+.main#title {
+    text-align: center;
+    margin: 1%;
+    border: dotted #336666;
+    border-width: 5px 0px 0px 0px;
+}
+.main#contents{
+    display: flex;
+}
+
+table.main#ToC{
+    margin: 1%;
+    font-size: 1.2em;
+    border: 3px dotted #336666;
+}
+tr.main#ToC td, tr.main#ToC th{
+    border: 3px solid black;
+}
+.main#ToC a:link {
+    color:#00ff00;
+    text-decoration:none;  /* 文字の飾り（無し） */
+}
+
+.main#ToC a:visited {
+    color:#6666ff;
+    text-decoration:none;
+}
+
+.main#ToC a:hover {  
+    color:#ff66ff;
+    text-decoration:underline; 
+}
+
+.main#subtitle {
+    border: solid #336666;
+    border-width: 0px 0px 0px 50px;
+}
+.main#subtitle h2{
+    margin: 1%;
+}
+img.main{
+    width: 30%;
+    height: auto;
+    border: 1px solid black;
+    margin: 1%;
+}
+p.main{
+    margin: 1%;
+}
+
+
+footer.footer {
+    border: dotted black;
+    border-width: 2px 0px 0px 0px;
+    width: 90%;
+    padding: 2% 5%;
+    margin: 1% 0px 0px 0px;
+    background-color:lightgrey;
+    font-size: 1.2em;
+}

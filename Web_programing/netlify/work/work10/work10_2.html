@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>JavaScript課題</title>
+    <script>
+      // 使用したいデータを呼び出すAPI(URI)
+        const jsonapi = 'https://weather.tsukumijima.net/api/forecast/city/471010';
+        let counter = 1
+        trigger();
+
+      // 受け取ったデータに対する処理
+      function showWeather(jsondata) {
+            let weather1 = jsondata.forecasts[counter].dateLabel + " の "
+            let weather2 = jsondata.title + " は "
+            let weather3 = jsondata.forecasts[counter].telop;
+            day = document.getElementById("day");
+            day.innerText = weather1;
+            place = document.getElementById("place");
+            place.innerText = weather2;
+            weather_name = document.getElementById("weather_name");
+            weather_name.innerText = weather3;
+            weather_percent = document.getElementById("weather_percent");
+            weather_percent.innerText = "";
+            if (jsondata.forecasts[counter].telop.match(/雨/)) {
+                weather_name.style.color = "#0000ff";
+                weather_percent = document.getElementById("weather_percent");
+                weather_percent.innerText = "0時から6時の降水確率は" + jsondata.forecasts[counter].chanceOfRain.T00_06 + "6時から12時の降水確率は" + jsondata.forecasts[counter].chanceOfRain.T06_12 + "12時から18時の降水確率は" + jsondata.forecasts[counter].chanceOfRain.T12_18 + "18時から24時の降水確率は" + jsondata.forecasts[counter].chanceOfRain.T18_24;
+                weather_percent.style.color ="#000000";
+            } else if (jsondata.forecasts[counter].telop.match(/曇/)){
+                weather_name.style.color = "#888888";
+            } else {
+                weather_name.style.color = "#ff6600";
+            }
+      }
+
+      // 以下は編集不要
+      function trigger() {
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", jsonapi);
+        xhr.send();
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState == 4 && xhr.status == 200) {
+            showWeather(JSON.parse(xhr.responseText));
+          }
+        }
+        main();
+      }
+      function main() {
+        counter ++;
+        if (counter > 2) {
+            counter = 0
+        }
+      }
+    </script>
+  </head>
+  <body onload="main()">
+    <button onclick="trigger()" id="button">次の天気は？</button>
+    <h1 id="h1weather"><div id="day"></div><div id="place"></div><div id="weather_name"></div><div id="weather_percent"></div></h1>
+  </body>
+</html>

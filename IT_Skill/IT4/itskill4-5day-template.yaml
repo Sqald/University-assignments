@@ -1,0 +1,316 @@
+AWSTemplateFormatVersion: '2010-09-09'
+
+Parameters:
+  VpcCidr:
+    Type: String
+    Default: 10.0.0.0/16
+    AllowedPattern: ^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$
+  PublicCidr:
+    Type: String
+    Default: 10.0.0.0/24
+    AllowedPattern: ^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$
+  PrivateCidr:
+    Type: String
+    Default: 10.0.1.0/24
+    AllowedPattern: ^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$
+  PrivateCidr2:
+    Type: String
+    Default: 10.0.2.0/24
+    AllowedPattern: ^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$
+  KeyName:
+    Type: String
+  DBUsername:
+    Type: String
+    Default: tutorial_user
+  DBPassword:
+    Type: String
+
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: !Sub "${VpcCidr}" # !Ref VpcCidr
+      EnableDnsSupport: true # VPC内の名前解決を有効化
+      EnableDnsHostnames: true # ip-0-0-0-0.ec2.internalのような名前を割振
+      Tags:
+        - Key: Name
+          Value: it-skill4-vpc
+        - Key: Project
+          Value: it-skill4
+
+  # Internet Gatewayの作成とアタッチ
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: it-skill4-igw
+        - Key: Project
+          Value: it-skill4
+  AttachGateway:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref InternetGateway
+
+  # パブリックサブネットの作成
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: !Ref PublicCidr
+      AvailabilityZone: !Sub "${AWS::Region}a"
+      MapPublicIpOnLaunch: true # インスタンスにグローバルIPを自動採番
+      Tags:
+        - Key: Name
+          Value: it-skill4-public-subnet
+        - Key: Project
+          Value: it-skill4
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+      Tags:
+        - Key: Name
+          Value: it-skill4-public-rtb
+        - Key: Project
+          Value: it-skill4
+  PublicRoute:
+    Type: AWS::EC2::Route
+    DependsOn: AttachGateway
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+  PublicSubnetRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet
+      RouteTableId: !Ref PublicRouteTable
+
+  WebLaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateName: it-skill4-web-server-lt
+      LaunchTemplateData:
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            set -euxo pipefail
+            exec > /var/log/user-data.log 2>&1
+
+            # パッケージインストール
+            dnf update -y
+            dnf install -y nginx php-fpm php-mysqlnd cronie
+
+            rm -rf /etc/nginx/nginx.conf
+            aws s3 cp s3://it-skill-4-first-bucket/nginx.conf /etc/nginx/nginx.conf
+            sudo setsebool -P httpd_can_network_connect_db 1
+
+            # Nginx の設定と起動
+            systemctl start nginx
+            systemctl enable nginx
+
+            sudo systemctl start php-fpm
+            sudo systemctl enable php-fpm
+
+            chmod 777 -R /usr/share/nginx/html/
+            AWS_PATH=$(which aws)
+            echo "*/1 * * * * root $AWS_PATH s3 cp s3://it-skill-4-first-bucket/SamplePage.php /usr/share/nginx/html/. >> /var/log/cron-s3-sync.log 2>&1" >> /etc/crontab
+            echo "" >> /etc/crontab
+            systemctl restart crond
+
+            # TimeZone設定
+            timedatectl set-timezone Asia/Tokyo
+
+            echo "UserData finished at $(date -Is)"
+
+  PublicServer:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-01f861bd163a0cbdf
+      InstanceType: t4g.micro
+      SubnetId: !Ref PublicSubnet
+      KeyName: !Ref KeyName
+      IamInstanceProfile: !Ref S3InstanceProfile
+      SecurityGroupIds:
+        - !Ref PublicServerSG
+      LaunchTemplate:
+        LaunchTemplateId: !Ref WebLaunchTemplate
+        Version: !GetAtt WebLaunchTemplate.LatestVersionNumber
+      Tags:
+        - Key: Name
+          Value: it-skill4-public-server
+        - Key: Project
+          Value: it-skill4
+  PublicServerSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: 'for public server'
+      GroupName: it-skill4-public-sever-sg
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 3.112.23.0/29
+          Description: EC2 instance connect
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+          Description: all
+
+  # プライベートサブネットの作成
+  PrivateSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: !Ref PrivateCidr
+      AvailabilityZone: !Sub "${AWS::Region}a"
+      Tags:
+        - Key: Name
+          Value: it-skill4-private-subnet
+        - Key: Project
+          Value: it-skill4
+
+  PrivateSubnet2:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: !Ref PrivateCidr2
+      AvailabilityZone: !Sub "${AWS::Region}c"
+      Tags:
+        - Key: Name
+          Value: it-skill4-private-subnet2
+        - Key: Project
+          Value: it-skill4
+
+  PrivateRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+      Tags:
+        - Key: Name
+          Value: it-skill4-private-rtb
+        - Key: Project
+          Value: it-skill4
+  PrivateSubnetRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PrivateSubnet
+      RouteTableId: !Ref PrivateRouteTable
+  PrivateSubnetRouteTableAssociation2:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PrivateSubnet2
+      RouteTableId: !Ref PrivateRouteTable
+
+
+# RDSの設定
+  MariaDB:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBName: "sample"
+      Engine: mariadb
+      EngineVersion: "11.8"
+      DBInstanceClass: db.t4g.micro
+      AllocatedStorage: "20"
+      MasterUsername: !Ref DBUsername
+      MasterUserPassword: !Ref DBPassword 
+      DBSubnetGroupName: !Ref RDBSubnetGroup
+      DBParameterGroupName: !Ref ParamGroup
+      VPCSecurityGroups: 
+        - !Ref RDSEC2SG
+
+  RDBSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Private1_2
+      SubnetIds:
+        - !Ref PrivateSubnet
+        - !Ref PrivateSubnet2
+
+  RDSEC2SG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: 'RDS-EC2'
+      GroupName: rds-ec2-sg
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 3306
+          ToPort: 3306
+          SourceSecurityGroupId: !Ref PublicServerSG
+
+  ParamGroup:
+    Type: AWS::RDS::DBParameterGroup
+    Properties:
+      DBParameterGroupName: ParamGroup
+      Description: ParamGroup
+      Family: mariadb11.8
+      Parameters:
+        require_secure_transport: false
+
+  # VPCエンドポイント
+  VPCEndPoint:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      VpcEndpointType: 'Gateway'
+      ServiceName: !Sub 'com.amazonaws.ap-northeast-1.s3'
+      PolicyDocument: '{
+        "Version": "2008-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::al2023-repos-ap-northeast-1-de612dc2/*"
+          },
+          {
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "s3:*",
+            "Resource": [
+              "arn:aws:s3:::*/*",
+              "arn:aws:s3:::*"
+            ]
+          }
+        ]
+      }'
+      RouteTableIds:
+        - !Ref PublicRouteTable
+      VpcId: !Ref Vpc
+
+  # IAM Instance Profile
+  S3Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument: '{
+          "Version": "2012-10-17",
+          "Statement": [
+              {
+                  "Effect": "Allow",
+                  "Principal": {
+                      "Service": "ec2.amazonaws.com"
+                  },
+                  "Action": "sts:AssumeRole"
+              }
+          ]
+      }'
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonS3FullAccess
+      RoleName: IT-SKILL-4-CFn-S3ROLE
+      Tags: 
+            - Key: Name
+              Value: IT-SKILL-4-CFn-S3ROLE
+            - Key: Project
+              Value: ITスキル4
+
+  S3InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: S3InstanceProfile-CFn
+      Roles: 
+        - !Ref S3Role
+      

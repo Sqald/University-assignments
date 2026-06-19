@@ -1,0 +1,49 @@
+AWSTemplateFormatVersion: '2010-09-09'
+
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: 既存のVPC IDを選択してください
+  Subnet1: 
+    Type: AWS::EC2::Subnet::Id
+  Subnet2: 
+    Type: AWS::EC2::Subnet::Id
+  AppSecurityGroup:
+    Type: String
+    Description: 接続を許可するEC2等のセキュリティグループID
+
+Resources:
+  # --- 共通ネットワーク設定 ---
+  DBSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Subnet group for RDS and Aurora
+      SubnetIds: 
+        - !Ref Subnet1
+        - !Ref Subnet2
+
+  # VPC用のセキュリティグループ（DBSecurityGroupではなくこちらを使います）
+  DBSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Allow access to RDS/Aurora
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 3306
+          ToPort: 3306
+          SourceSecurityGroupId: !Ref AppSecurityGroup
+
+  # --- RDS MariaDB ---
+  MariaDBInstance:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      Engine: mariadb
+      EngineVersion: "10.11"
+      DBInstanceClass: db.t3.micro
+      AllocatedStorage: "20"
+      MasterUsername: "tutorial_user"
+      MasterUserPassword: "password"
+      DBSubnetGroupName: !Ref DBSubnetGroup
+      VPCSecurityGroups: 
+        - !Ref DBSecurityGroup

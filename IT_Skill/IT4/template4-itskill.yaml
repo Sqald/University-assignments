@@ -1,0 +1,423 @@
+AWSTemplateFormatVersion: '2010-09-09'
+
+Parameters:
+  VpcCidr: 
+    Type: String 
+    Default: 10.0.0.0/16
+    AllowedPattern: ^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$
+  PublicCidr: 
+    Type: String 
+    Default: 10.0.1.0/24
+    AllowedPattern: ^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$
+  PrivateCidr: 
+    Type: String 
+    Default: 10.0.2.0/24
+    AllowedPattern: ^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\/\d{1,2}$
+
+Resources:
+  # VPC関連設定
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: !Sub "${VpcCidr}" #!Ref 
+      EnableDnsSupport: true # VPC内の名前解決を有効化
+      EnableDnsHostnames: true # ip-0-0-0-0.ec2.internalのような名前を割振
+      Tags:
+        - Key: Name
+          Value: IT-SKILL-4-CFn-VPC
+        - Key: Project
+          Value: ITスキル4
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: IT-SKILL-4-CFn-IGW
+        - Key: Project
+          Value: ITスキル4
+
+  AttachGateway:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref InternetGateway
+
+  # パブリックサブネット
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: !Sub "${PublicCidr}"
+      AvailabilityZone: !Sub "${AWS::Region}a"
+      MapPublicIpOnLaunch: true # インスタンスにグローバルIPを自動採番
+      Tags:
+        - Key: Name
+          Value: IT-SKILL-4-CFn-PBSUB
+        - Key: Project
+          Value: ITスキル4
+  
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+      Tags:
+        - Key: Name
+          Value: IT-SKILL-4-CFn-PBRTB
+        - Key: Project
+          Value: ITスキル4
+
+  PublicRoute:
+    Type: AWS::EC2::Route
+    DependsOn: AttachGateway
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+
+  PublicSubnetRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet
+      RouteTableId: !Ref PublicRouteTable
+
+  # プライベートサブネット
+  PrivateSubnet1RouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PrivateSubnet1
+      RouteTableId: !Ref PrivateRouteTable
+
+  PrivateSubnet2RouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PrivateSubnet2
+      RouteTableId: !Ref PrivateRouteTable
+  
+  PrivateSubnet3RouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PrivateSubnet3
+      RouteTableId: !Ref PrivateRouteTable
+
+  PrivateSubnet1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.1.1.0/24
+      AvailabilityZone: !Sub "${AWS::Region}a"
+      MapPublicIpOnLaunch: true # インスタンスにグローバルIPを自動採番
+      Tags:
+        - Key: Name
+          Value: IT-SKILL-4-CFn-PRSUB-1
+        - Key: Project
+          Value: ITスキル4
+
+  PrivateSubnet2:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.1.2.0/23
+      AvailabilityZone: !Sub "${AWS::Region}c"
+      MapPublicIpOnLaunch: true # インスタンスにグローバルIPを自動採番
+      Tags:
+        - Key: Name
+          Value: IT-SKILL-4-CFn-PRSUB-2
+        - Key: Project
+          Value: ITスキル4
+
+  PrivateSubnet3:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.1.4.0/22
+      AvailabilityZone: !Sub "${AWS::Region}d"
+      MapPublicIpOnLaunch: true # インスタンスにグローバルIPを自動採番
+      Tags:
+        - Key: Name
+          Value: IT-SKILL-4-CFn-PRSUB-3
+        - Key: Project
+          Value: ITスキル4
+  
+  PrivateRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+      Tags:
+        - Key: Name
+          Value: IT-SKILL-4-CFn-PRRTB
+        - Key: Project
+          Value: ITスキル4
+
+  PrivateRoute1:
+    Type: AWS::EC2::Route
+    Properties:
+      RouteTableId: !Ref PrivateRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      InstanceId: !Ref PublicNATServer
+
+  # EC2関連設定
+
+  # テンプレート
+  WebLaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateName: IT-SKILL-4-WEB-TEMPLATE
+      LaunchTemplateData:
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            set -euxo pipefail
+            exec > /var/log/user-data.log 2>&1
+
+            # パッケージインストール
+            dnf update -y
+            dnf install -y nginx cowsay
+
+            # Nginx の設定と起動
+            systemctl start nginx
+            systemctl enable nginx
+
+            curl https://checkip.amazonaws.com/ >> /usr/share/nginx/html/index.html
+
+            # TimeZone設定
+            timedatectl set-timezone Asia/Tokyo
+
+            echo "UserData finished at $(date -Is)"
+
+  NATLaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateName: it-skill4-cf-web-server-lt
+      LaunchTemplateData:
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            sudo dnf install -y iptables-services
+            sudo sysctl -w net.ipv4.ip_forward=1
+            sudo echo "net.ipv4.ip_forward=1" >> /etc/sysctl.conf
+            sudo systemctl start iptables
+            sudo systemctl enable iptables
+            sudo iptables -t nat -A POSTROUTING -o $(ip -o -4 route show default | grep -o 'dev [^ ]*' | cut -d ' ' -f 2) -j MASQUERADE
+            sudo iptables -F FORWARD
+            sudo service iptables save
+
+  # インスタンス起動
+  PublicServer:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-01f861bd163a0cbdf
+      InstanceType: t4g.micro
+      KeyName: IT-SKILL-4-Key-Pair
+      SubnetId: !Ref PublicSubnet
+      SecurityGroupIds:
+        - !Ref PublicServerSecurityGroup
+      LaunchTemplate:
+        LaunchTemplateId: !Ref WebLaunchTemplate
+        Version: !GetAtt WebLaunchTemplate.LatestVersionNumber
+      Tags:
+        - Key: Name
+          Value: IT-SKILL-4-CFn-PUBLIC-SERVER
+        - Key: Project
+          Value: ITスキル4
+
+  PublicNATServer:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-01f861bd163a0cbdf
+      InstanceType: t4g.micro
+      KeyName: IT-SKILL-4-Key-Pair
+      SubnetId: !Ref PublicSubnet
+      SourceDestCheck: false
+      SecurityGroupIds:
+        - !Ref PublicNATServerSecurityGroup
+      LaunchTemplate:
+        LaunchTemplateId: !Ref NATLaunchTemplate
+        Version: !GetAtt NATLaunchTemplate.LatestVersionNumber
+      Tags:
+        - Key: Name
+          Value: IT-SKILL-4-CFn-PUBLIC-NAT-SERVER
+        - Key: Project
+          Value: ITスキル4
+
+  PrivateServer:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-01f861bd163a0cbdf
+      InstanceType: t4g.micro
+      KeyName: IT-SKILL-4-Key-Pair
+      SubnetId: !Ref PrivateSubnet1
+      IamInstanceProfile: !Ref S3InstanceProfile
+      SecurityGroupIds:
+        - !Ref PrivateServerSecurityGroup
+      LaunchTemplate:
+        LaunchTemplateId: !Ref WebLaunchTemplate
+        Version: !GetAtt WebLaunchTemplate.LatestVersionNumber
+      Tags:
+        - Key: Name
+          Value: IT-SKILL-4-CFn-PRIVATE-SERVER
+        - Key: Project
+          Value: ITスキル4
+
+  # セキュリティグループ関連設定
+  PublicServerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: PublicServer
+      GroupName: IT-SKILL-4-CFn-PUBLIC-SERVER-SG
+      VpcId: !Ref Vpc
+      SecurityGroupIngress: 
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 3.112.23.0/29
+          Description: EC2 Instance Connect
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 163.136.9.65/32
+          Description: University  
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+          Description: University 
+      Tags: 
+        - Key: Name
+          Value: IT-SKILL-4-CFn-PUBLIC-SERVER-SG
+        - Key: Project
+          Value: ITスキル4
+
+  PublicNATServerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: PublicNATServer
+      GroupName: IT-SKILL-4-CFn-PUBLIC-NAT-SERVER-SG
+      VpcId: !Ref Vpc
+      SecurityGroupIngress: 
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 3.112.23.0/29
+          Description: EC2 Instance Connect
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 163.136.9.65/32
+          Description: University   
+        - IpProtocol: -1
+          FromPort: -1
+          ToPort: -1
+          CidrIp: 10.1.0.0/16
+          Description: local  
+      Tags: 
+        - Key: Name
+          Value: IT-SKILL-4-CFn-PUBLIC-NAT-SERVER-SG
+        - Key: Project
+          Value: ITスキル4
+
+  PrivateServerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: PrivateServer
+      GroupName: IT-SKILL-4-CFn-PRIVATE-SERVER-SG
+      VpcId: !Ref Vpc
+      SecurityGroupIngress: 
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 10.1.0.0/16
+          Description: local
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 10.1.0.0/16
+          Description: local
+      Tags: 
+        - Key: Name
+          Value: IT-SKILL-4-CFn-PRIVATE-SERVER-SG
+        - Key: Project
+          Value: ITスキル4
+
+  # ロードバランサ
+  ClassicLoadBalancer1:
+    Type: AWS::ElasticLoadBalancing::LoadBalancer
+    Properties:
+      Instances:
+        - !Ref PrivateServer
+      Listeners:
+        - InstancePort: 80
+          InstanceProtocol: HTTP
+          Protocol: HTTP
+          LoadBalancerPort: 80
+      SecurityGroups: 
+        - !Ref PublicServerSecurityGroup
+      Subnets:
+        - !Ref PublicSubnet
+      Tags: 
+        - Key: Name
+          Value: IT-SKILL-4-CFn-PRIVATE-SERVER-SG
+        - Key: Project
+          Value: ITスキル4
+
+  # VPCエンドポイント
+  VPCEndPoint:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      VpcEndpointType: 'Gateway'
+      ServiceName: !Sub 'com.amazonaws.ap-northeast-1.s3'
+      PolicyDocument: '{
+        "Version": "2008-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::al2023-repos-ap-northeast-1-de612dc2/*"
+          },
+          {
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "s3:*",
+            "Resource": [
+              "arn:aws:s3:::*/*",
+              "arn:aws:s3:::*"
+            ]
+          }
+        ]
+      }'
+      RouteTableIds:
+        - !Ref PrivateRouteTable
+      VpcId: !Ref Vpc
+
+  # IAM Instance Profile
+  S3Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument: '{
+          "Version": "2012-10-17",
+          "Statement": [
+              {
+                  "Effect": "Allow",
+                  "Principal": {
+                      "Service": "ec2.amazonaws.com"
+                  },
+                  "Action": "sts:AssumeRole"
+              }
+          ]
+      }'
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonS3FullAccess
+      RoleName: IT-SKILL-4-CFn-S3ROLE
+      Tags: 
+            - Key: Name
+              Value: IT-SKILL-4-CFn-S3ROLE
+            - Key: Project
+              Value: ITスキル4
+
+  S3InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: S3InstanceProfile-CFn
+      Roles: 
+        - !Ref S3Role

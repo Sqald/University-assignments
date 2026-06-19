@@ -1,0 +1,20 @@
+大吉！docker build がキャッシュフル活用で秒速完了🚀
+中吉！docker run 一発でエラーなし👍
+小吉！apt update が全部ミラー最速🌐
+吉！docker ps がスッキリして気持ちいい📋
+末吉！docker logs のエラーメッセージが今日は少なめ😌
+凶…でも --restart=always が救ってくれる🛟
+大吉！イメージサイズが予想より小さくなる🎉
+中吉！docker exec -it で入ったコンテナに便利なコマンドが入ってる🔧
+小吉！docker images の不要なやつを prune したら10GB浮いた💾
+吉！マウントしたファイルが即時反映される📂
+末吉！docker pull が一瞬で終わる💨
+凶！でも docker-compose up がなぜかうまく動く🤷‍♂️
+大吉！謎の network bridge 設定が奇跡的に噛み合う🌉
+中吉！ボリュームに消したはずの大事なデータが残ってる🙌
+小吉！ENTRYPOINT と CMD を間違えずに書けた✍️
+吉！docker stats のCPU使用率が気持ちよく低い📊
+末吉！イメージタグを間違えても latest が助けてくれる😅
+凶！でも docker system prune で心もスッキリ🧹
+大吉！COPY したファイルのパーミッションが一発で合ってる🔐
+中吉！ビルド時の RUN コマンドで typo がない日🎯

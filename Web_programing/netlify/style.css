@@ -1,0 +1,141 @@
+body {
+    margin: 0px 8px 0px 0px;
+}
+.title#top {
+    font-size: 160%;
+    margin: 1% 8%
+}
+.title#top h1{
+    margin: 0px;
+}
+.menu#menu_bar {
+    margin: 0px;
+    width: 100%;
+    text-align: center;
+    border: 0.3vw double black;
+    background-color: #EEEEEE;
+}
+.menu_button {
+    display: inline-block;
+    border: 0.3vw double blueviolet;
+    margin: 0px 1%;
+    font-size: 230%;
+    padding: 0% 1%;
+}
+.menu a{
+    text-decoration: none;
+}
+ul {
+    list-style-type: none;
+    border: 0.2vw solid black;;
+    padding: 0px;
+    margin: 1%;
+}
+ul a {
+    text-decoration: none;
+    font-size: 150%;
+}
+li {
+    border: 0.2vw solid black;
+    margin:1%;
+    width: 97%;
+}
+#menu_pressed {
+    color: lime;
+}
+#menu_unpressed {
+    color: purple;
+}
+.main_body {
+    margin: 1%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    height: 100%;
+}
+.side_bar {
+    width: 30%;
+    border: 0.5vw groove gray;
+}
+.main_content{
+    width: 68%;
+    margin-left: auto;
+    border: 0.5vw groove gray;
+    padding: 1%;
+}
+.main_content#top{
+    width: 100%;
+}
+.content_title {
+    font-size: 170%;
+}
+.work_content_title {
+    text-align: center;
+}
+.workin_content_title {
+    font-size: 130%;
+}
+.work_title {
+    display: flex;
+    justify-content: space-between;
+    font-size: 170%;
+}
+#hidden {
+    color:#FFFFFF;
+}
+a.work {
+    text-decoration: none;
+}
+.content_body {
+    font-size: 130%;
+    border: 0.1vw dashed black;
+}
+table {
+    border: 0.3vw solid black;
+}
+table img{
+    width: 30vw;
+}
+th, td {
+    border: 0.2vw solid black;
+    padding: 1%;
+}
+td {
+    vertical-align: top;
+}
+.table_text {
+    width: 40%
+}
+img.free_img {
+    width: 50%;
+    height: 50%;
+    border: 0.2vw double black;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.img_line {
+    display: flex;
+    border: 0.2vw double black;
+    margin: 1%;
+}
+.about {
+    border: 0.2vw double black;
+    padding: 1%;
+    width: 50%;
+}
+.think_body {
+    border: 0.2vw double black;
+    padding: 1%;
+}
+.my_think {
+    margin:1%;
+}
+#button {
+    margin: 1%;
+}
+#notSchool_hidden {
+    display: none;
+}
+#inSchool_hidden {
+    display: none;
+}
