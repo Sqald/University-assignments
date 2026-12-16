@@ -1,0 +1,62 @@
+<% @page_title = @member.name %>
+
+<div class="bookmark">
+    <% unless current_member.bookmarks.exists?(bookmarked_id: @member.id) %>
+        <%= link_to "ブックマークする", [@member, :add_bookmark], method: :patch %>
+    <% else %>
+        <%= link_to "ブックマークを解除する", [@member, :del_bookmark], method: :patch %>
+    <% end %> 
+</div>
+
+<%= render "member_info", member:@member %>
+
+<% if @member.special_member%>
+    <div class="schedule">
+        <h2 id='calendar'>予約可能日時一覧</h2>
+        <div class="list">「-」: 予約不可 | 「×」: 先約あり  | 「○」: 予約可能</div>
+        <div class="pages">
+            <% page = params[:page].to_i %>
+            <% page = 1 if page == 0 %>
+            <% unless params[:page].to_i >= 2%>
+                <div class="back"></div>
+                <div class="next"><%= link_to "次に進む", member_path(@member, page: page + 1, anchor: 'calendar') %></div>
+            <% else %>
+                <div class="back"><%= link_to "前に戻る", member_path(@member, page: page - 1, anchor: 'calendar')  %></div>
+                <div class="next"><%= link_to "次に進む", member_path(@member, page: page + 1, anchor: 'calendar')  %></div>
+            <% end %>
+        </div>
+        <table class="schedule">
+            <thead>
+                <tr>
+                    <th>時間</th>
+                    <% (0..6).each do | day | %>
+                        <% unless params[:page].to_i >= 2%>
+                            <th><%= (Date.current + day.day ).strftime('%m/%d') + "(#{get_weekday((Date.current + day.day ).wday)})" %></th>
+                        <% else %>
+                            <th><%= (Date.current + day.day + (7 * (params[:page].to_i - 1)).day ).strftime('%m/%d') + "(#{get_weekday((Date.current + day.day + (7 * (params[:page].to_i - 1)).day ).wday)})" %></th>
+                        <% end %>
+                    <% end %>
+                </tr>
+            </thead>
+            <tbody>
+                <% (0..23).each do | hour | %>
+                    <tr class="<%= hour % 2 == 0 ? "a" : "b" %>">
+                        <th><%= "#{hour}時" %></th>
+                    <% (0..6).each do | day | %>
+                        <% unless params[:page].to_i >= 2%>
+                            <% free_date = get_freedate(@member, (Date.current + day.day ), hour) %>
+                            <td class="<%= free_date == "-" ? "ng" : free_date == "○" ? "ok" : "al" %>"><%= free_date %></td>
+                        <% else %>
+                            <% free_date = get_freedate(@member, (Date.current + day.day + (7 * (params[:page].to_i - 1)).day), hour) %>
+                            <td class="<%= free_date == "-" ? "ng" : free_date == "○" ? "ok" : "al" %>"><%= free_date %></td>
+                        <% end %>
+                    <% end %>
+                    </tr>
+                <% end %>
+            </tbody>
+        </table>
+        <div class="reservation_button">
+            <%= link_to "予約する", [:new, @member, :reservation]%>
+        </div>
+    </div>
+<% end %>

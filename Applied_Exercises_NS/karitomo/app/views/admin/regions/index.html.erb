@@ -1,0 +1,11 @@
+<% @page_title = "地域の編集" %>
+
+<ul>
+<% @regions.each do | region | %>
+    <li><%= region.prefecture %> | <%=link_to "削除", [:admin, region], method: [:delete] %></li>
+<% end %>
+</ul>
+
+<%= form_for @region, url: [:admin, :regions] do | form | %>
+    <%= form.text_field :prefecture %> | <%= form.submit %>
+<% end %>

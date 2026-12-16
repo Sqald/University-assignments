@@ -1,0 +1,16 @@
+<% @page_title = "ブロック一覧" %>
+
+<% unless @blocked.present? %>
+    <h2 class="subtitle">ブロックされているユーザがいません。</h2>
+<% else %>
+    <% @blocked.each do | blocked | %>
+    <div class="block">
+        <div class="row">
+            <div class="column"><%= blocked.blocked.name %></div>
+        </div>
+        <div class="row">
+            <div class="column">ブロック日時: <%= blocked.created_at.strftime('%Y/%m/%d %H:%M') %> | <%= link_to "ブロックを解除する", [blocked.blocked, :del_block], method: :patch %></div>
+        </div>
+    </div>
+    <% end %>
+<% end %>

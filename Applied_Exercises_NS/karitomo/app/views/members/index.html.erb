@@ -1,0 +1,37 @@
+<% @page_title = "特別会員一覧" %>
+
+<%= form_tag :search_members, method: :get, class: "search" do %>
+    <%= text_field_tag "q", params[:q] %> | 
+    <%= radio_button_tag("sex", 1, id: "men")%>
+    <%= label_tag("men", "男")%>
+    <%= radio_button_tag("sex", 2, id: "women")%>
+    <%= label_tag("women", "女")%>
+    <%= radio_button_tag("sex", 3, id: "other")%>
+    <%= label_tag("other", "その他")%>
+    <%= radio_button_tag("sex", 0, true, id:"none")%>
+    <%= label_tag("none", "指定なし")%> | 
+    <%= collection_select("tag", "tag", Tag.all, :id, :tag, include_blank: "タグ指定なし", class: "tags") %> | 
+    <%= submit_tag "検索" %>
+<% end %>
+
+<% if @members.present? %>
+    <% @members.each do | member | %>
+        <div class="members">
+            <div class="icon">
+                <% if member.profile_picture.attached? %>
+                    <%= image_tag member.profile_picture.variant(resize: "128x128") %>
+                <% else %>
+                    <%= image_tag "noname.png", class: "profile_picture" %>
+                <% end %>
+            </div>
+            <div class="member_body">
+                <div class="member_link"><%= link_to member.name, member, class: "member_name"%></div>
+                <p><%= truncate(member.comment, length: 80) %>
+                    <%= link_to "詳しく知る", member %></p>
+            </div>
+        </div>
+    <% end %>
+    <%= paginate @members %>
+<% else %>
+    <h2 class="no_member">特別会員が存在しません。</h2>
+<% end %>

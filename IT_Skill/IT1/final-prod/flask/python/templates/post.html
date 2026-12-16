@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <h1 class="title">{{ post.title }}</h1>
+    <p class="auther">投稿者: {{ post.userid }}</p>
+    <hr>
+    <div class="post-content">{{ post.content }}</div>
+{% endblock %}

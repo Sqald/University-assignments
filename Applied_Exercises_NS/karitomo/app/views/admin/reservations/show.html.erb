@@ -1,0 +1,18 @@
+<% @page_title = "#{@reservation.rent.name}の予約詳細" %>
+
+<h2 class="subtitle">予約詳細</h2>
+<%= render "reservation_info", reservation:@reservation %>
+
+<% if @reservation.status == 4 %>
+    <h2 class="subtitle">レビュー</h2>
+    <div class="review_edit">
+    <%= form_for @review , as: "review", url: [@reservation, @review] do |form| %>
+        <%= render "reviews/review_edit", form:form %>
+    <% end %>
+    </div>
+<% end %>
+
+<h2 class="subtitle">借りられる人</h2>
+<%= render "members/member_info", member:@rent %>
+<h2 class="subtitle">借りる人</h2>
+<%= render "members/member_info", member:@member %>

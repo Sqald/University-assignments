@@ -1,0 +1,17 @@
+<% @page_title = @name + "の通報" %>
+
+<%= form_for @report, url: [@reservation, :reports] do | form | %>
+    <div class="report">
+        <table class="report">
+            <tbody>
+                <tr>
+                    <th><%= form.label :content %></th>
+                    <td><%= form.text_area :content %></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><%= form.submit %></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+<% end %>

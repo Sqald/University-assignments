@@ -1,0 +1,44 @@
+ja:
+  activerecord:
+    models:
+      member: 会員
+    attributes:
+      member: 
+        name: ハンドルネーム
+        email: メールアドレス
+        sex: 性別
+        sex_1: 男
+        sex_2: 女
+        sex_3: その他
+        comment: コメント
+        birthday: 誕生日
+        price: 価格(1時間あたり)
+        special_member: 特別会員
+        is_banned: 退会済み
+        password: パスワード
+        password_confirmation: パスワードの確認
+        new_profile_picture: プロフィール画像
+        profile_picture: プロフィール画像
+        tags: タグ
+        regions: 活動地域
+      reservation:
+        place: 集合場所
+        status: 状態
+        meeting_at: 予約開始時間
+        hours: 予約時間
+        comment: 一言コメント
+      reserved_date:
+        date: 予約枠
+      report:
+        content: 通報内容
+      contact:
+        content: お問い合わせ内容
+    
+    errors:
+      messages:
+        over_or_under_hour: が長すぎるか短すぎます
+        already_reserved: がすでに埋まっています。
+        invalid_image_type: にはJPEG,PNG,GIF,BMP形式の画像を指定してください。
+        rent_and_member: 自分自身を予約することはできません。
+        already_blocked: はすでにブロックしています。
+

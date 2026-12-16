@@ -1,0 +1,28 @@
+<% @page_title = "統計情報" %>
+
+<div class="analysis">
+    <table class="analysis">
+        <tbody>
+            <tr>
+                <th>総計会員数</th>
+                <td><%= @members.length %></td>
+            </tr>
+            <tr>
+                <th>総計特別会員数</th>
+                <td><%= @members.special(nil).length %></td>
+            </tr>
+            <tr>
+                <th>総計予約数</th>
+                <td><%= @reservations.length %></td>
+            </tr>
+            <tr>
+                <th>総計予約枠数</th>
+                <td><%= @reserved_dates.length %></td>
+            </tr>
+            <tr>
+                <th>総計評価件数</th>
+                <td><%= @reviews.length %></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

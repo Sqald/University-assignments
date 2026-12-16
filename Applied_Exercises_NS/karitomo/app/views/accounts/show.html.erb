@@ -1,0 +1,14 @@
+<% @page_title = @member.name + "のマイページ"%>
+
+<h2 class="subtitle">マイページメニュー</h2>
+<div class="mypage_menu">
+    <%= link_to "予約一覧", :reservations %>
+    <%= link_to "プロフィール編集", [:edit, :account] %>
+    <%= link_to "ブックマーク一覧", [:bookmarks, :account]%>
+    <%if @member.special_member %><%= link_to "ブロック一覧", [:blocked_users, :account]%><% end %>
+</div>
+<h2 class="subtitle">あなたの情報</h2>
+<%= render "members/member_info", member: @member %>
+<h2 class="subtitle">あなたの統計情報</h2>
+<%= render "analyze" %>
+<%= render "comment" %>

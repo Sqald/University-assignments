@@ -1,0 +1,14 @@
+<table class="comment">
+    <tbody>
+    <% @member.reviews_top5.each do | review | %>
+        <tr>
+            <th>平均星数</th>
+            <td><%= review.stars %></td>
+        </tr>
+        <tr>
+            <th>コメント</th>
+            <td><p><%= review.comment %></p></td>
+        </tr>
+    <% end %>
+    </tbody>
+</table>

@@ -1,0 +1,120 @@
+/*
+    ヘッダー
+*/
+header {
+    margin: 1vh 0px 0px 0px;
+    padding: 1vh 0px 0px 0px;
+    border: 5px solid #FC6;
+    border-style: solid none none none;
+}
+
+div.header {
+    display: flex;
+    padding: 0px 1vw;
+}
+
+/*
+    アカウントエリア
+*/
+div.account_area {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    padding: 1vh 1vw;
+    text-align: right;
+}
+div.account_area div {
+    margin: auto 1vw;
+}
+
+div.account_area a {
+    padding: 2vh 2vw;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 1.3em;
+    border: 3px solid #FF5192;
+}
+
+div.login a {
+    color: #FF5192;
+    background-color: white;
+}
+
+div.register a {
+    color: white;
+    background-color: #FF5192;
+}
+
+div.login a:hover {
+    border: 3px solid #4689FF;
+    color: #4689FF;
+    background-color: white;
+}
+
+div.register a:hover {
+    border: 3px solid #4689FF;
+    color: white;
+    background-color: #4689FF;
+}
+
+div.account_area div.zoom a {
+    padding: 1vh 1vw;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 1.1em;
+    border: 3px solid #0A0;
+    color: #0A0;
+}
+
+/*
+    メニューバー
+*/
+nav.menubar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border: 2px solid #999;
+    border-style: solid none;
+    background-color: rgba(255,248,255,0.9);
+}
+
+nav.menubar ul {
+    font-size: 1.5em;
+    list-style: none;
+    text-decoration: none;
+    margin: 0px;
+    padding: 1vh 3vw;
+    text-align: center;
+}
+
+nav.menubar ul li {
+    display: inline;
+    margin: 0px 1vw;
+    padding: 1vh 0px;
+    border: 3px solid #999;
+    border-style: none solid;
+}
+
+nav.menubar ul li a {
+    padding: 1vh 2vw;
+    text-decoration: none;
+    color: #0C0;
+}
+
+nav.menubar ul li a:hover {
+    color: #FC0
+}
+
+nav.menubar ul li span {
+    padding: 1vh 2vw;
+    color: #09F;
+}
+
+/*
+    ロゴIMG
+*/
+#logo {
+    width: 20vw;
+    height: auto;
+    margin: 0px 1vw;
+}

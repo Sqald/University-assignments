@@ -1,0 +1,57 @@
+<div class="schedule">
+        <div class="pages">
+            <% page = params[:page].to_i %>
+            <% page = 1 if page == 0 %>
+            <% unless params[:page].to_i >= 2%>
+                <div class="back"></div>
+                <div class="next"><%= link_to "次に進む", new_member_reservation_path(@member, page: page + 1) %></div>
+            <% else %>
+                <div class="back"><%= link_to "前に戻る", new_member_reservation_path(@member, page: page - 1)  %></div>
+                <div class="next"><%= link_to "次に進む", new_member_reservation_path(@member, page: page + 1)  %></div>
+            <% end %>
+        </div>
+        <table class="schedule">
+            <thead>
+                <tr>
+                    <th>時間</th>
+                    <% (0..6).each do | day | %>
+                        <% unless params[:page].to_i >= 2%>
+                            <th><%= (Date.current + day.day ).strftime('%m/%d') + "(#{get_weekday((Date.current + day.day ).wday)})" %></th>
+                        <% else %>
+                            <th><%= (Date.current + day.day + (7 * (params[:page].to_i - 1)).day ).strftime('%m/%d') + "(#{get_weekday((Date.current + day.day + (7 * (params[:page].to_i - 1)).day ).wday)})" %></th>
+                        <% end %>
+                    <% end %>
+                </tr>
+            </thead>
+            <tbody>
+                <% (0..23).each do | hour | %>
+                    <tr class="<%= hour % 2 == 0 ? "a" : "b" %>">
+                        <th><%= "#{hour}時" %></th>
+                    <% (0..6).each do | day | %>
+                        <% unless params[:page].to_i >= 2%>
+                            <% date = (Date.current + day.day)%>
+                        <% else %>
+                            <% date = (Date.current + day.day + (7 * (params[:page].to_i - 1)).day)%>
+                        <% end %>
+                        <% free_date = get_freedate(@member, date, hour) %>
+                        <td class="<%= free_date == "-" ? "ng" : free_date == "○" ? "ok" : "ng" %>"><%= form.radio_button :meeting_at, Time.new(date.year, date.month, date.day, hour, 0, 0), disabled: free_date != "○", checked: (Time.new(date.year, date.month, date.day, hour, 0, 0) == Time.new(Time.current.year, Time.current.month, Time.current.day, Time.current.hour + 1, 0, 0)) %></td>
+                    <% end %>
+                    </tr>
+                <% end %>
+            </tbody>
+        </table>
+    </div>
+    <div class="info_other">
+        <table class="info_other">
+            <tbody>
+                <tr>
+                    <th><%= form.label :hours %></th>
+                    <td><%= form.select :hours, (1..24).map { |h| ["#{h} 時間", h] } %></td>
+                </tr>
+                <tr>
+                    <th><%= form.label :comment %></th>
+                    <td><%= form.text_area :comment %></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>

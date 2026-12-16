@@ -1,0 +1,23 @@
+<% @page_title = "#{@reservation.rent.name}と#{@reservation.member.name}のチャット" %>
+
+<div class="chat">
+    <table class="chat">
+        <thead>
+            <tr class="name">
+                <th><%= @reservation.rent == current_member ? @reservation.member.name : @reservation.rent.name %></th>
+                <th><%= @reservation.rent != current_member ? @reservation.member.name : @reservation.rent.name %></th>
+            </tr>
+        </thead>
+        <tbody>
+    <% @reservation.chats.each do | chat | %>
+        <tr>
+        <% if chat.member == @reservation.member %>
+            <td></td>
+            <td class="me"><%= chat.content %></td>
+        <% else %>
+            <td class="other"><%= chat.content %></td>
+            <td></td>
+        <% end %>
+        </tr>
+    <% end %>
+<div>

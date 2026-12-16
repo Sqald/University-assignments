@@ -1,0 +1,36 @@
+<% @page_title = "#{@friend.name}さんの電話番号"%>
+
+<h1 class="title"><%= @page_title %></h1>
+
+<%= render "shared/flash", obj: @new_telephone%>
+
+<table class="list">
+    <thead>
+        <tr>
+            <th>電話番号</th>
+            <th>携帯電話</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <% if @telephones.present? %>
+            <% @telephones.each do |telephone| %>
+                <tr class="telephone">
+                    <td><%= telephone.number %></td>
+                    <td><%= telephone.mobile ? "📱" : " " %></td>
+                    <td><%= link_to "削除", [@friend, telephone], method: :delete, data: { confirm: "本当に削除しますか？"}%></td>
+                </tr>
+            <% end %>
+        <% end %>
+        <tr class="telephone">
+        <%= form_for @new_telephone, url: [@friend, :telephones] do |form| %>
+            <td><%= form.text_field :number, size: 25 %></td>
+            <td><%= form.check_box :mobile %></td>
+            <td><%= form.submit "保存" %></td>
+        <% end %>
+        </tr>
+    </tbody>
+</table>
+
+
+<div class="goto_top"><%= link_to "トップへ戻る", :root %></div>

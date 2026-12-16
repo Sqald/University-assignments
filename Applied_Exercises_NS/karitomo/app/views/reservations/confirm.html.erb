@@ -1,0 +1,45 @@
+<% @page_title = @member.name + "の予約 確認画面" %>
+
+<h2 class="subtitle">予約送信前確認</h2>
+<div class="info_other">
+    <table class="info_other">
+        <tbody>
+            <tr>
+                <th><%= @reservation.class.human_attribute_name(:meeting_at) %></th>
+                <td><%= @reservation.meeting_at.strftime("%Y/%m/%d %H:%M") %></td>
+            </tr>
+            <tr>
+                <th><%= @reservation.class.human_attribute_name(:hours) %></th>
+                <td><%= "#{@reservation.hours}時間" %></td>
+            </tr>
+            <tr>
+                <th><%= @reservation.class.human_attribute_name(:comment) %></th>
+                <td><%= @reservation.comment %></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<%= form_for @reservation, url: [@member, :reservations] do |form| %>
+    <div style="display: none">
+        <%= form.radio_button :meeting_at, @reservation.meeting_at %>
+    <div class="info_other">
+        <table class="info_other">
+            <tbody>
+                <tr>
+                    <th><%= form.label :hours %></th>
+                    <td><%= form.select :hours, (1..24).map { |h| ["#{h} 時間", h] } %></td>
+                </tr>
+                <tr>
+                    <th><%= form.label :comment %></th>
+                    <td><%= form.text_area :comment %></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    </div>
+    <div class="submit"><%= form.submit %></div>
+<% end %>
+
+<%= render "members/member_info", member:@member %>
+    

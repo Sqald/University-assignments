@@ -1,0 +1,12 @@
+<tr>
+    <th><%= form.label :price %></th>
+    <td><%= form.text_field :price %></td>
+</tr>
+<tr>
+    <th><%= form.label :tags %></th>
+    <td><%= form.collection_check_boxes :tag_ids, Tag.all, :id, :tag %></td>
+</tr>
+<tr>
+    <th><%= form.label :regions %></th>
+    <td><%= form.collection_check_boxes :region_ids, Region.all, :id, :prefecture %></td>
+</tr>

@@ -1,0 +1,36 @@
+<table class="analyze">
+    <tbody>
+        <tr>
+            <th>累積予約件数</th>
+            <td><%= @member.reservations.length + @member.reservationed.length %></td>
+        </tr>
+        <tr>
+            <th>予約した数</th>
+            <td><%= @member.reservations.length %></td>
+        </tr>
+        <% if @member.special_member %>
+            <tr>
+                <th>予約された数</th>
+                <td><%= @member.reservationed.length %></td>
+            </tr>
+        <% end %>
+        <tr>
+            <th>ブックマークした数</th>
+            <td><%= @member.bookmarks.length %></td>
+        </tr>
+        <% if @member.special_member %>
+            <tr>
+                <th>ブックマークされた数</th>
+                <td><%= @member.bookmarked.length %></td>
+            </tr>
+            <tr>
+                <th>平均星数</th>
+                <td><%= @member.reviews_ana %>
+            </tr>
+            <tr>
+                <th>評価数</th>
+                <td><%= @member.reviews_count %>
+            </tr>
+        <% end %>
+    </tbody>
+</table>

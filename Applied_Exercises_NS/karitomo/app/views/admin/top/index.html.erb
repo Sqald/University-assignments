@@ -1,0 +1,11 @@
+<% @page_title = "管理トップページ" %>
+
+<ul>
+    <li><%= link_to "ログアウト", [:admin, :session], method: [:delete] %></li>
+    <li><%= link_to "タグの編集", [:admin, :tags] %></li>
+    <li><%= link_to "地域の編集", [:admin, :regions] %></li>
+    <li><%= link_to "お問い合わせ一覧", [:admin, :contacts] %></li>
+    <li><%= link_to "通報一覧", [:admin, :reports] %></li>
+    <li><%= link_to "評価一覧", [:admin, :reviews] %></li>
+    <li><%= link_to "ブロック一覧", [:admin, :blocks] %></li>
+</ul>

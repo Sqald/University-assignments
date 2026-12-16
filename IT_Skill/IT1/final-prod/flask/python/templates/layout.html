@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>簡易ブログ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rampart+One&family=Yusei+Magic&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg">
+        <nav>
+            <a href="{{ url_for('index') }}"><div class="menu_link">トップ</div></a>
+            {% if session.userid %}
+                <a href="{{ url_for('new_post') }}"><div class="menu_link">新規投稿</div></a>
+                <a href="{{ url_for('logout') }}"><div class="menu_link">ログアウト</div></a>
+            {% else %}
+                <a href="{{ url_for('register') }}"><div class="menu_link">新規登録 </div></a>
+                <a href="{{ url_for('login') }}"><div class="menu_link">ログイン</div></a>
+            {% endif %}
+        </nav>
+        <div class="space">
+        {% if session.userid %}
+            <div class="userid">{{ session.userid }}でログイン中</div>
+        {% endif %}
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        </div>
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <a class="hidden" href="/omikuzi">omikuzi</a>
+</body>
+</html>

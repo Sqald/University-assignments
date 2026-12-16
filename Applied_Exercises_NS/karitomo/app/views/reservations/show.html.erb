@@ -1,0 +1,47 @@
+<% @page_title = "#{@reservation.rent.name}の予約詳細" %>
+
+<%= link_to "TOPに戻る", :root%>
+<h2 class="subtitle">予約詳細</h2>
+<%= render "reservations/reservation_info", reservation:@reservation %>
+
+<% if @reservation.status == 4 && @review.present? %>
+    <h2 class="subtitle">レビュー</h2>
+    <div class="review_edit">
+    <% if @reservation.member == current_member%>
+        <%= form_for @review , as: "review", url: [@reservation, @review] do |form| %>
+            <%= render "reviews/review_edit", form:form %>
+        <% end %>
+    <% else %>
+        <table class="review_edit">
+            <tbody>
+                <tr>
+                    <th>星</th>
+                    <td>
+                        <%= @review.stars %>
+                    </td>
+                </tr>
+                <tr>
+                    <th>コメント</th>
+                    <td>
+                        <%= @review.comment%>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    <% end %>
+    </div>
+<% end %>
+
+<h2 class="subtitle">借りられる人</h2>
+<%= render "members/member_info", member:@rent %>
+<h2 class="subtitle">借りる人</h2>
+<% if @rent == current_member%>
+    <div class="block_button">
+        <% unless @blocked %>
+            <%= link_to "ブロックする", [@reservation, :add_block], method: :patch %>
+        <% else %>
+            ブロック済み
+        <% end %>
+    </div>
+<% end %>
+<%= render "members/member_info", member:@member %>

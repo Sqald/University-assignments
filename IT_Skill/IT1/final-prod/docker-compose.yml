@@ -1,0 +1,21 @@
+services:
+  nginx:
+    build: ./nginx/
+    ports:
+      - 80:80
+  
+  flask:
+    build: ./flask/
+    volumes:
+     - ./flask/python/:/app
+
+  mysql:
+    build: ./mysql/
+    volumes:
+      - final-prod:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: blog
+
+volumes:
+  final-prod:

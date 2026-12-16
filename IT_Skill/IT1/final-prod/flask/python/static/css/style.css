@@ -1,0 +1,117 @@
+body {
+    margin: 0px;
+    height: 98vh;
+    background: #DDDDDD;
+    font-family: "Yusei Magic", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+div.bg {
+    margin: 1% 15%;
+    height: 100%;
+    background-color: #FFFFFF;
+}
+
+nav {
+    width: 100%;
+    text-align: center;
+    background-color: #CBFFD3;
+    padding: 1% 0%;
+}
+
+nav a:hover {
+    transform: scale(1.5);
+}
+
+div.menu_link {
+    width: 20%;
+    display: inline-block;
+    position: relative;
+    transition: transform 0.2s;
+    text-decoration: none;
+    font-family: "Rampart One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.8em;
+    color: #FF5F17;
+    padding: 1% 5%;
+}
+
+.userid, .flash {
+    text-align: right;
+    list-style: none;
+    font-family: "Yusei Magic", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1em;
+    margin: 1%;
+}
+
+div.space {
+    justify-content: flex-end;
+    display: flex;
+    width: 100%;
+}
+
+.post {
+    text-align: center;
+    padding: 1%;
+    border-bottom: 1px dotted black;
+}
+
+.docs_link {
+    text-decoration: none;
+    color: black;
+}
+
+ul.post-list {
+    padding: 0px;
+}
+
+.docs {
+    list-style:none;
+    font-family: "Yusei Magic", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.7em;
+    border: 5px dotted black;
+    border-radius: 3% 5%;
+    padding: 2% 5%;
+    margin: 1%;
+}
+
+div.auther {
+    color: gray;
+    text-align: right;
+}
+
+a.hidden {
+    color: #DDDDDD;
+    text-decoration: none;
+}
+
+main {
+    margin: 1%;
+}
+
+h1 {
+    text-align: center;
+}
+
+p.auther {
+    color: gray;
+    text-align: right;
+}
+
+form {
+    margin: 0% 10%;
+}
+
+input, textarea {
+    width: 98%;
+}
+
+.post-content {
+    font-size: 1.5em;
+}

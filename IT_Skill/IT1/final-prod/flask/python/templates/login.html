@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <h1>ログイン</h1>
+    <form method="post">
+        <hr>
+        <p>ユーザーID: <input type="text" name="userid" required></p>
+        <p>パスワード: <input type="password" name="password" required></p>
+        <p><input type="submit" value="ログイン"></p>
+    </form>
+{% endblock %}

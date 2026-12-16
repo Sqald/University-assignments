@@ -1,0 +1,519 @@
+/*
+    General
+*/
+main {
+    margin-top: 1vh;
+    padding: 1vh 10vw;
+    background-color: #FFF;
+    font-size: 1.2em;
+    border: 5px solid #FC6;
+    border-style: solid none none none;
+}
+
+h1#title {
+    margin: 0px 1vw;
+}
+
+h2.subtitle {
+    margin: 0px 1vw;
+    font-size: 1.2em;
+}
+
+/*
+    ログインフォーム
+*/
+
+div.login_form {
+    margin: 1vh 3vw;
+    font-size: 1.2em;
+}
+
+table.login_form {
+    margin: auto;
+}
+
+tr td {
+    text-align: right;
+}
+
+tr td input {
+    font-size: 1em;
+}
+
+/*
+    新規会員登録・プロフィール編集フォーム
+*/
+
+table.attr {
+    border: 3px solid black;
+    margin: 1vh auto;
+    text-align: center;
+}
+
+table.attr tr th {
+    border: 1px solid black;
+    padding: 1vh 2vw;
+    text-align: center;
+}
+
+table.attr tr td {
+    border: 1px solid black;
+    padding: 1vh 2vw;
+    text-align: center;
+}
+
+table.attr tr td .comment {
+    font-size: 1.1em;
+}
+
+/*
+    特別会員リスト
+*/
+
+div.members {
+    display: flex;
+    padding: 1vh 1vw;
+    margin: 1vh 1vw;
+    border: 3px solid black;
+    border-radius: 5px;
+}
+
+div.member_link {
+    text-align: center;
+    width: 100%;
+}
+
+div.members div.icon{
+    width: 15vw;
+    height: auto;
+}
+
+div.members div.icon .profile_picture {
+    width: 100%;
+    height: auto;
+}
+
+div.members div.member_body {
+    width: 100%;
+    margin: 1vh 1vw;
+}
+
+/*
+    特別会員詳細
+*/
+
+div.info_member {
+    padding: 1vh 10vw;
+}
+
+table.member {
+    width: 100%;
+    border: 3px solid black;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+table.member tbody tr th {
+    text-align: center;
+    border: 1px solid black;
+    padding: 1vh 1vw;
+    width: 25%;
+}
+
+table.member tbody tr td{
+    border: 1px solid black;
+    text-align: center;
+    padding: 1vh 1vw;
+}
+
+table.member tbody tr td.comment{
+    text-align: left;
+    word-break: break-all;
+    overflow-wrap: break-word;
+    max-width: 80%;
+}
+
+table.member tbody tr td img.profile_picture {
+    width: 30vw;
+    height: auto;
+}
+
+table.member tbody tr td ul.tag {
+    text-align: left;
+}
+
+div.pages {
+    display: flex;
+    justify-content: space-between;
+    margin: 2vh 1vw;
+}
+
+div.pages div.back a {
+    text-decoration: none;
+    padding: 1vh 3vw;
+    border: 5px solid #FF773E;
+    color: #FF773E;
+    border-radius: 5px
+}
+
+div.pages div.next a {
+    text-decoration: none;
+    padding: 1vh 3vw;
+    border: 5px solid #FF773E;
+    color: #FF773E;
+    border-radius: 5px;
+}
+
+table.schedule {
+    width: 100%;
+    border: 3px solid black;
+    padding: 5px;
+    border-collapse: collapse;
+}
+
+table.schedule thead th, table.schedule tbody tr td, table.schedule tbody tr th {
+  border: 1px solid black; /* Excel風の薄いグレーの線 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+table.schedule thead tr th {
+    background-color: #FFD;
+}
+
+table.schedule tbody tr.a {
+    background-color: #DFF;
+}
+
+table.schedule tbody tr td.ng {
+    background-color: silver;
+}
+
+table.schedule tbody tr td.al {
+    background-color: #006400;
+}
+
+table.schedule tbody td {
+    text-align: center;
+}
+
+div.reservation_button {
+    text-align: center;
+    margin: 3vh 1vw;
+}
+
+div.reservation_button a {
+    border: 5px solid #0A0;
+    border-radius: 5px;
+    padding: 2vh 5vw;
+    text-decoration: none;
+    color: #0A0;
+    font-size: 1.2em;
+}
+
+div.reservation_button a:hover {
+    border: 5px solid #FF0;
+    color: #FF0;
+}
+
+div.bookmark {
+    margin: 1vh 10vw;
+}
+
+/*
+    予約フォーム
+*/
+div.info_other {
+    padding: 1vh 10vw;
+    text-align: center;
+}
+
+table.info_other {
+    border: 5px solid black;
+    border-radius: 3px;
+    width: 100%;
+}
+
+
+table.info_other tbody th {
+    border: 1px solid black;
+    padding: 1vh 1vw;
+    width: 30%;
+}
+
+table.info_other tbody td {
+    border: 1px solid black;
+    padding: 1vh 1vw;
+    text-align: center;
+}
+
+table.info_other tbody td * {
+    font-size: 1.1em;
+    text-align: center;
+}
+
+table.info_other tbody td * input {
+    width: 50%;
+}
+
+table.info_other tbody td textarea {
+    height: 10vh;
+    text-align: left;
+}
+
+div.submit {
+    text-align: center;
+}
+
+div.submit input {
+    margin: 1vh 1vw;
+    font-size: 1.2em;
+}
+
+/*
+    マイページ
+*/
+
+div.mypage_menu {
+    display: flex;
+    justify-content: space-between;
+    padding: 1vh 3vw;
+}
+
+div.mypage_menu a {
+    border: 5px solid #005FFF;
+    border-radius: 10px;
+    padding: 2vh 3vw;
+    text-decoration: none;
+    color: #005FFF;
+    font-size: 1.2em;
+}
+
+div.mypage_menu a:hover {
+    color: #7CFC00;
+    border-color: #7CFC00;
+}
+
+/*
+    統計情報
+*/
+table.analyze {
+    border: 3px solid black;
+    border-radius: 5px;
+    margin: 1vh auto;
+}
+
+table.analyze tbody tr th {
+    border: 1px solid black;
+    padding: 1vh 3vw;
+}
+
+table.analyze tbody tr td {
+    border: 1px solid black;
+    padding: 1vh 3vw;
+}
+
+/*
+    予約一覧,予約詳細
+*/
+
+div.reservations {
+    border: 3px solid black;
+    margin: 1vh 1vw;
+    padding: 1vh 1vw;
+}
+
+div.reservations .column {
+    margin: 1vh 1vw;
+}
+
+div.reservations h3 {
+    margin: 0px;
+}
+
+div.reservation_info {
+    padding: 1vh 10vw;
+}
+
+table.reservation_info {
+    width: 100%;
+    border: 3px solid black;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+table.reservation_info tbody tr th {
+    text-align: center;
+    border: 1px solid black;
+    padding: 1vh 1vw;
+    width: 25%;
+}
+
+table.reservation_info tbody tr td{
+    border: 1px solid black;
+    text-align: center;
+    padding: 1vh 1vw;
+}
+
+div.block_button {
+    margin: 1vh 1vw;
+    padding: 0px 10vw;
+}
+
+div.block_button a {
+    padding: 2vh 3vw;
+    border: 3px solid black;
+    border-radius: 5px;
+}
+
+div.review_edit {
+    margin: 1vh 10vw;
+}
+
+table.review_edit {
+    width: 100%;
+    border: 3px solid black;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+table.review_edit tbody tr th {
+    text-align: center;
+    border: 1px solid black;
+    padding: 1vh 1vw;
+    width: 25%;
+}
+
+table.review_edit tbody tr td{
+    border: 1px solid black;
+    text-align: center;
+    padding: 1vh 1vw;
+}
+
+table.review_edit tbody tr td textarea{
+    width: 80%;
+    font-size: 1.05em;
+}
+
+/*
+    ブロック一覧
+*/
+
+div.block {
+    border: 3px solid black;
+    margin: 1vh 1vw;
+    padding: 1vh 1vw;
+}
+
+div.block .column {
+    margin: 1vh 1vw;
+}
+
+/*
+    チャット
+*/
+
+div.chat {
+    margin: 1vh 10vw;
+}
+
+table.chat {
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 1vh 1vw;
+    width: 100%;
+    background-color: #EFF;
+}
+
+table.chat tr {
+    display: flex;
+    justify-content: space-between;
+    margin: 1vh 0px;
+}
+
+table.chat thead tr {
+    background-color: white;
+    border: 1px solid black;
+    padding: 0px 1vw;
+}
+
+table.chat td.me, table.chat td.other{
+    width: 40%;
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 1vh 1vw;
+    text-align: left;
+    background-color: white;
+}
+table.chat td {
+    width: 40%;
+    text-align: center;
+}
+
+table.chat textarea {
+    width: 100%;
+    font-size: 1.05em;
+}
+
+table.chat input {
+    font-size: 1.05em;
+    margin: 1vh 1vw;
+}
+
+/*
+    通報&問い合わせフォーム
+*/
+
+div.report {
+    margin: 1vh 10vw;
+}
+
+table.report {
+    width: 100%;
+    border: 3px solid black;
+    border-radius: 5px;
+}
+
+table.report th, table.report td {
+    border: 1px solid black;
+    border-radius: 1px;
+    padding: 1vh 1vw;
+}
+
+table.report td {
+    text-align: center;
+}
+
+table.report td textarea {
+    font-size: 1.05em;
+    width: 80%;
+    height: 10vh;
+}
+
+/*
+    統計情報ページ
+*/
+
+div.analysis {
+    margin: 1vh 10vw;
+}
+
+table.analysis {
+    width: 100%;
+    border: 3px solid black;
+    border-radius: 5px;
+}
+
+table.analysis th, table.analysis td {
+    border: 1px solid black;
+    padding: 1vh 1vw;
+}
+
+table.analysis th {
+    width: 40%;
+}
+
+table.analysis td {
+    text-align: center;
+}

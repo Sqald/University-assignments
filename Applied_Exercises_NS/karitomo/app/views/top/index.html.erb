@@ -1,0 +1,57 @@
+<% @page_title = "KariTomo" %>
+
+<div id="outline">
+<h1>1時間から、あなたの「やりたい」をシェアする。</h1>
+<h2>レンタル人間サービス KariTomo（カリトモ）</h2>
+<p>「趣味のイベントに一人で行くのは心細い」<br>
+「話し相手が欲しいけれど、身近な人には相談しにくい」<br>
+「新しいスポーツを始めたいから、経験者に付き合ってほしい」<br>
+KariTomoは、あなたの日常の「ちょっとした希望」を叶えるためのマッチングプラットフォームです。</p>
+
+<h2>KariTomoでできること</h2>
+<h3>1時間単位で「人」をレンタル</h3>
+<p>個性豊かな特別会員の中から、あなたの目的にぴったりの人を1時間単位で呼ぶことができます。</p>
+<h3>理想のパートナーをすぐに見つける</h3>
+<p>名前やタグでの検索はもちろん、予算に合わせた価格順の絞り込みも可能。あなたのニーズに合う人がすぐに見つかります。</p>
+<h3>誰でも「レンタルされる側」になれる</h3>
+<p>「自分の特技を活かしたい」「空き時間で誰かの役に立ちたい」と思ったら、いつでも特別会員へアップグレード。あなたの時間とスキルが、誰かの喜びにつながります。</p>
+
+<h2>特別会員へのステップは簡単</h2>
+<h3>一般会員の方は、簡単に特別会員へアップグレード申請が可能です。</h3>
+<ol>
+    <li>アピールコメントを入力（あなたの得意なこと、できること）</li>
+    <li>時給を設定（自分で納得のいく金額を決められます）</li>
+    <li>対応可能時間を指定</li>
+</ol>
+<p>これだけで、あなたも「レンタルされる側(特別会員)」として一覧に掲載されます。</p>
+
+<h2>使い方は無限大</h2>
+<ul>
+    <li>イベント同行： ライブ、映画、遊園地、冠婚葬祭の代理出席など</li>
+    <li>スキルシェア： 語学の練習、スポーツの相手、PC操作のレクチャーなど</li>
+    <li>ライフサポート： 買い物同行、悩み相談、ただの暇つぶしなど</li>
+</ul>
+</div>
+
+<% if @special %>
+    <h2 class="subtitle">おすすめユーザー</h2>
+    <div class="members">
+        <div class="icon">
+            <% if @special.profile_picture.attached? %>
+                <%= image_tag @special.profile_picture.variant(resize: "128x128") %>
+            <% else %>
+                <%= image_tag "noname.png", class: "profile_picture" %>
+            <% end %>
+        </div>
+        <div class="member_body">
+            <div class="member_link"><%= link_to @special.name, @special, class: "member_name"%></div>
+            <p><%= truncate(@special.comment, length: 80) %>
+                <%= link_to "詳しく知る", @special %></p>
+        </div>
+    </div>
+<% end %>
+
+<% if @member %>
+    <h2 class="subtitle">統計情報</h2>
+    <%= render "accounts/analyze" %>
+<% end %>

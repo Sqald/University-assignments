@@ -1,0 +1,30 @@
+/*
+    エラー
+*/
+div#errors {
+    margin: 1vh 1vw;
+    padding: 0px 1vw;
+    border: 3px solid #FF1A6F;
+    background-color: #FEF;
+    border-radius: 10px;
+}
+
+/*
+    フラッシュメッセージ
+*/
+
+.notice {
+    margin: 1vh 1vw;
+    padding: 1vh 1vw;
+    border: 3px solid #2C7CFF;
+    background-color: #EFF;
+    border-radius: 10px;
+}
+
+.alert {
+    margin: 1vh 1vw;
+    padding: 1vh 1vw;
+    border: 3px solid #FF1A6F;
+    background-color: #FEF;
+    border-radius: 10px;
+}

@@ -1,0 +1,15 @@
+<% if obj.present? %>
+    <% if obj.errors.present? %>
+        <div id="errors">
+            <h3>エラーがあります。</h3>
+            <ul>
+                <% obj.errors.full_messages.each do |msg| %>
+                    <li><%= msg %></li>
+                <% end %>
+            </ul>
+        </div>
+    <% end %>
+<% end %>
+<% if flash.notice %>
+    <p class="notice"> <%= flash.notice %></p>
+<% end %>

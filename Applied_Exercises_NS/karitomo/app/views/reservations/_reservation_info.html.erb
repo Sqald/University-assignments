@@ -1,0 +1,53 @@
+<div class="reservation_info">
+    <table class="reservation_info">
+        <tbody>
+            <tr>
+                <th>借りる人</th>
+                <td><%= reservation.member.name %></td>
+            </tr>
+            <tr>
+                <th>借りられる人</th>
+                <td><%= reservation.rent.name %></td>
+            </tr>
+            <tr>
+                <th>状態</th>
+                <td><%= reservation.get_status %></td>
+            </tr>
+            <% if reservation.status == 0 && current_member == reservation.rent%>
+            <tr>
+                <td colspan="2"><%= link_to "OK", [reservation, :ok], method: :patch %> | <%= link_to "NG", [reservation, :ng], method: :patch %></td>
+            </tr>
+            <% elsif reservation.status == 1 && current_member == reservation.rent %>
+             <tr>
+                <td colspan="2"><%= link_to "Cancel", [reservation, :cancel], method: :patch %></td>
+            </tr>
+            <% elsif reservation.status == 0 && current_member == reservation.member %>
+             <tr>
+                <td colspan="2"><%= link_to "Cancel", [reservation, :cancel], method: :patch, data: { confirm: "本当にキャンセルしますか？"} %></td>
+            </tr>
+            <% elsif reservation.status == 7 && current_member == reservation.member %>
+             <tr>
+                <td colspan="2"><%= link_to "支払う", [reservation, :pay], method: :patch %></td>
+            </tr>
+            <% end %>
+            <tr>
+                <th>予約開始時間</th>
+                <td><%= reservation.meeting_at.strftime('%Y/%m/%d %H:%M') %></td>
+            </tr>
+            <tr>
+                <th>予約時間</th>
+                <td><%= reservation.hours %> 時間</td>
+            </tr>
+            <tr>
+                <th>一言コメント</th>
+                <td><%= simple_format(reservation.comment) %></td>
+            </tr>
+            <tr>
+                <td colspan="2"><%= link_to "チャットへ", [:chats, @reservation] %></td>
+            </tr>
+            <tr>
+                <td colspan="2"><%= link_to "通報", [:new, @reservation, :report] %></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

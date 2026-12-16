@@ -1,0 +1,64 @@
+<div class="info_member">
+    <table class="member">
+        <tbody>
+            <tr>
+                <th>プロフィール画像</th>
+                <td class="icon"><% if member.profile_picture.attached? %>
+                    <%= image_tag member.profile_picture.variant(resize: "512x512"), class: "profile_picture" %>
+                <% else %>
+                    <%= image_tag "noname.png", class: "profile_picture" %>
+                <% end %></th>
+            </tr>
+            <tr>
+                <th>なまえ</th>
+                <td><%= member.name %></th>
+            </tr>
+            <tr>
+                <th>年齢</th>
+                <td><%= member.age %>歳</td>
+            </tr>
+            <tr>
+                <th>性別</th>
+                <td>
+                    <% if member.sex == 1 %>
+                        男
+                    <% elsif member.sex == 2 %>
+                        女
+                    <% else %>
+                        その他
+                    <% end %>
+                </td>
+            </tr>
+            <% if member.special_member %>
+                <tr>
+                    <th>価格</th>
+                    <td><%= member.price %> 円 / １時間</td>
+                </tr>
+                <tr>
+                    <th>タグ</th>
+                    <td>
+                        <ul class="tag">
+                            <% member.tags.each do | tag | %>
+                                <li><%= tag.tag %></li>
+                            <% end %>
+                        </li>
+                    </td>
+                </tr>
+                <tr>
+                    <th>活動地域</th>
+                    <td>
+                        <ul class="tag">
+                            <% member.regions.each do | regions | %>
+                                <li><%= regions.prefecture %></li>
+                            <% end %>
+                        </li>
+                    </td>
+                </tr>
+            <% end %>
+            <tr>
+                <th>コメント</th>
+                <td class="comment"><%= simple_format(member.comment) %></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

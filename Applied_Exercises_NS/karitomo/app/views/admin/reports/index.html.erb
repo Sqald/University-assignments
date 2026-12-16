@@ -1,0 +1,17 @@
+<% @page_title = "通報一覧" %>
+
+<% @reports.each do | report | %>
+    <div class="reservations">
+            <div class="row">
+                <div class="column">
+                    <h3><%= link_to "予約へ", [:admin, report.reservation] %></h3>
+                </div>
+                <div class="column">
+                    通報時間: <%= report.created_at.strftime('%Y/%m/%d %H:%M') %>
+                </div>
+                <div class="column">
+                    通報内容: <%= report.content %>
+                </div>
+            </div>
+        </div>
+<% end %>

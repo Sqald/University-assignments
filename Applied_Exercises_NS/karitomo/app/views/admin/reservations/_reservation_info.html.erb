@@ -1,0 +1,36 @@
+<div class="reservation_info">
+    <table class="reservation_info">
+        <tbody>
+            <tr>
+                <th>借りる人</th>
+                <td><%= reservation.member.name %></td>
+            </tr>
+            <tr>
+                <th>借りられる人</th>
+                <td><%= reservation.rent.name %></td>
+            </tr>
+            <tr>
+                <th>状態</th>
+                <td><%= reservation.get_status %></td>
+            </tr>
+            <tr>
+                <td colspan="2"><%= link_to "Cancel", [:admin, reservation, :cancel], method: :patch %></td>
+            </tr>
+            <tr>
+                <th>予約開始時間</th>
+                <td><%= reservation.meeting_at.strftime('%Y/%m/%d %H:%M') %></td>
+            </tr>
+            <tr>
+                <th>予約時間</th>
+                <td><%= reservation.hours %> 時間</td>
+            </tr>
+            <tr>
+                <th>一言コメント</th>
+                <td><%= simple_format(reservation.comment) %></td>
+            </tr>
+            <tr>
+                <td colspan="2"><%= link_to "チャットへ", [:chats, :admin, @reservation] %></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,28 @@
+<% @page_title = "新規会員登録" %>
+
+<%= form_for @member, as: "account", url: [:account] do |form| %>
+    <div class="login_form">
+        <div class="table">
+            <table class="attr">
+                <tbody>
+                    <tr>
+                        <th><%= form.label :email %></th>
+                        <td><%= form.text_field :email %></td>
+                    </tr>
+                    <tr>
+                        <th><%= form.label :password %></th>
+                        <td><%= form.text_field :password %></td>
+                    </tr>
+                    <tr>
+                        <th><%= form.label :password_confirmation %></th>
+                        <td><%= form.text_field :password_confirmation %></td>
+                    </tr>
+                    <%= render "edit_form", form:form %>
+                    <tr>
+                        <td colspan="2"><%= form.submit %></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+<% end %>

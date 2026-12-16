@@ -1,0 +1,31 @@
+<% @page_title = "予約一覧" %>
+<% if @reservations.present? %>
+    <h2 class="subtitle">予約した一覧</h2>
+    <% @reservations.each do | res | %>
+        <div class="reservations">
+            <div class="row">
+                <div class="column">
+                    <h3><%= link_to "#{res.member.name} | #{res.rent.name}", res %></h3>
+                </div>
+                <div class="column">
+                    予約開始時間: <%= res.meeting_at.strftime('%Y/%m/%d %H:%M') %> | 予約時間: <%= res.hours%>時間 | 状態: <%= res.get_status %>
+                </div>
+            </div>
+        </div>
+    <% end %>
+<% end %>
+<% if @reservationed.present? %>
+    <h2 class="subtitle">予約された一覧</h2>
+    <% @reservationed.each do | res | %>
+        <div class="reservations">
+            <div class="row">
+                <div class="column">
+                    <h3><%= link_to "#{res.member.name} | #{res.rent.name}", res %></h3>
+                </div>
+                <div class="column">
+                    予約開始時間: <%= res.meeting_at.strftime('%Y/%m/%d %H:%M') %> | 予約時間: <%= res.hours%>時間 | 状態: <%= res.get_status %>
+                </div>
+            </div>
+        </div>
+    <% end %>
+<% end %>

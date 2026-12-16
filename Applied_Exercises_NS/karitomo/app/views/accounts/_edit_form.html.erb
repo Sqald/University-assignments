@@ -1,0 +1,33 @@
+<tr>
+    <th><%= form.label :name %></th>
+    <td><%= form.text_field :name %></td>
+</tr>
+<% if @member.new_record? %>
+    <tr>
+        <th><%= form.label :sex %></th>
+        <td>
+            <%= form.radio_button :sex, 1 %>
+            <%= form.label :sex_1 %>
+            <%= form.radio_button :sex, 2 %>
+            <%= form.label :sex_2 %>
+            <%= form.radio_button :sex, 3 %>
+            <%= form.label :sex_3 %>
+        </td>
+    </tr>
+    <tr>
+        <th><%= form.label :birthday %></th>
+        <td><%= form.date_select :birthday, start_year: 1940, end_year: Time.current.year, use_month_numbers: true %></td>
+    </tr>
+<% else %>
+    <tr>
+        <th><%= form.label :special_member %></th>
+        <td><%= form.check_box :special_member %></td>
+    </tr>
+<% end %>
+<tr>
+    <th><%= form.label :comment %></th>
+    <td><%= form.text_area :comment, rows: 10, cols: 30, class: "comment" %></td>
+</tr>
+<% unless @member.new_record? %>
+    <%= render "edit_special_form", form:form %>
+<% end %>

@@ -1,0 +1,8 @@
+<% @page_title = @member.name + "の予約" %>
+
+<h2 class="subtitle">予約開始日時を指定してください。</h2>
+
+<%= form_for @reservation, url: [:confirm, @member, :reservations] do |form| %>
+    <%= render "schedule_form", form:form %>
+    <div class="submit"><%= form.submit "確認画面へ" %></div>
+<% end %>

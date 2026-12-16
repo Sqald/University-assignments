@@ -1,0 +1,24 @@
+<div class="header">
+    <%= image_tag "Karitomo_logo_mini.png", id: "logo"%>
+
+    <div class="account_area">
+        <% if current_member %>
+            <div class="login">
+                <%= link_to "#{current_member.name} | マイページ", :account %>
+            </div>
+            <div class="register">
+                <%= link_to "ログアウト", :session, method: [:delete] %>
+            </div>
+        <% else %>
+            <div class="login">
+                <%= link_to "ログイン", :login %>
+            </div>
+            <div class="register">
+                <%= link_to "新規会員登録", [:new, :account] %>
+            </div>
+        <% end %>
+        <div class="zoom">
+            <%= link_to "見やすいモード", :zoom %>
+        </div>
+    </div>
+</div>

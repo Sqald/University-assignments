@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title><%= @page_title + " - KariTomo" %></title>
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <%= csrf_meta_tags %>
+        <%= csp_meta_tag %>
+
+        <%= stylesheet_link_tag "application" %>
+        <%= javascript_include_tag "application", defer: true %>
+
+    </head>
+    <% if cookies[:zoom] == "1" %>
+        <body id="on">
+    <% else %>
+        <body id="off">
+    <% end %>
+        <header>
+            <%= render "shared/header" %>
+        </header>
+        <%=
+        if controller.kind_of?(Admin::Base)
+            render "shared/admin_menubar"
+        else
+            render "shared/menubar"
+        end
+        %>
+        <main>
+            <% if defined?(@obj) && @obj %>
+                <% if @obj.errors.present? %>
+                    <div id="errors">
+                        <h3>エラーがあります。</h3>
+                        <ul>
+                            <% @obj.errors.full_messages.each do |msg| %>
+                                <li><%= msg %></li>
+                            <% end %>
+                        </ul>
+                    </div>
+                <% end %>
+            <% end %>
+            <% if flash.notice %>
+                <p class="notice"><%= flash.notice %></p>
+            <% end %>
+            <% if flash.alert %>
+                <p class="alert"><%= flash.alert %></p>
+            <% end %>
+            <div class="contents_body">
+                <h1 id="title"><%= @page_title %></h1>
+                <%= yield %>
+            </div>
+        </main>
+    </body>
+</html>
